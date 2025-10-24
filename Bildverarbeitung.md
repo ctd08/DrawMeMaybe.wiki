@@ -1,1 +1,0 @@
-# OpenCV and stuff
