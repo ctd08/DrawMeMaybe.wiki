@@ -1,1 +1,3 @@
 # Bildaufnahme
+
+# Texteingabe
