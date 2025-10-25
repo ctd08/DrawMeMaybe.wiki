@@ -1,9 +1,9 @@
-# Project overview (summary, motivation, goal)
+# Projektübersicht (Kurzbeschreibung, Motivation, Ziel)
 
-# Short explanation of concept
+# Kurze Erklärung des Konzepts
 
-# Team members
+# Teammitglieder
 
-# Demo image or architecture diagram
+# Beispielbild oder Architekturdiagramm
 
-# Link table to other wiki pages (like a contents page)
+# Inhaltsverzeichnis mit Links zu den Unterseiten
