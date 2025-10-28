@@ -19,6 +19,7 @@ die Netwerkschnittstelle wie (eth0, ...) eintragen.
 Um den DHCP-Server zu konfigurieren muss man die Datei 
 sudo nano /etc/dhcp/dhcpd.conf
 In dieser Datei werden die Parameter für ein Subnet konfiguriert:
+
 //Domain-Namen und Dedizierte Domainserver
 option domain-name "mein-netz.local";
 option domain-name-servers 8.8.8.8, 1.1.1.1;
