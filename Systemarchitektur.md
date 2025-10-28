@@ -15,7 +15,40 @@ sudo nano /etc/default/isc-dhcp-server
 in dem Abschitt
 INTERFACESv4=""
 die Netwerkschnittstelle wie (eth0, ...) eintragen.
+### DHCP-Server konfigureieren
+Um den DHCP-Server zu konfigurieren muss man die Datei 
+sudo nano /etc/dhcp/dhcpd.conf
+In dieser Datei werden die Parameter für ein Subnet konfiguriert:
+#Domain-Namen und Dedizierte Domainserver
+option domain-name "mein-netz.local";
+option domain-name-servers 8.8.8.8, 1.1.1.1;
 
+#Anfragezeiten
+default-lease-time 600;
+max-lease-time 7200;
+authoritative;
+
+#IP-Bereich, der vergeben werden soll
+subnet 192.168.1.0 netmask 255.255.255.0 {
+    range 192.168.1.100 192.168.1.200;
+    option routers 192.168.1.1;
+    option subnet-mask 255.255.255.0;
+    option broadcast-address 192.168.1.255;
+}
+### DHCP-Server starten
+sudo systemctl restart isc-dhcp-server
+sudo systemctl enable isc-dhcp-server
+
+Mit dem Nachfolgenden Befehl kann der Status des DHCP-Servers überprüft werden
+sudo systemctl status isc-dhcp-server
+
+### Logs
+Sollte der DHCP-Server nicht so funktionieren wie er soll kann in den folgenden Logs nach Fehler gesucht werden
+sudo journalctl -u isc-dhcp-server
+oder
+cat /var/log/syslog | grep dhcp
+### Firewall (im Fehlerfall)
+sudo ufw allow 67/udp
 ## Apache-Webserver Installaion
 ## Mit dem Roboterarm verbinden
 
