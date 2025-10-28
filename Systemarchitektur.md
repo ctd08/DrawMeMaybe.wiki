@@ -15,7 +15,7 @@ sudo nano /etc/default/isc-dhcp-server
 in dem Abschitt  
 INTERFACESv4=""  
 die Netwerkschnittstelle wie (eth0, ...) eintragen.
-### DHCP-Server konfigureieren
+### 3. DHCP-Server konfigureieren
 Um den DHCP-Server zu konfigurieren muss man die Datei  
 sudo nano /etc/dhcp/dhcpd.conf  
 In dieser Datei werden die Parameter für ein Subnet konfiguriert:  
@@ -36,7 +36,7 @@ subnet 192.168.1.0 netmask 255.255.255.0 {
     option subnet-mask 255.255.255.0;  
     option broadcast-address 192.168.1.255;  
 }
-### DHCP-Server starten
+### 4. DHCP-Server starten
 sudo systemctl restart isc-dhcp-server  
 sudo systemctl enable isc-dhcp-server  
 
@@ -51,17 +51,17 @@ cat /var/log/syslog | grep dhcp
 ### Firewall (im Fehlerfall)
 sudo ufw allow 67/udp  
 ## Apache-Webserver Installaion
-### System aktualisieren
+### 1. System aktualisieren
 sudo apt update  
 sudo apt upgrade -y  
-### Apache2 installieren
+### 2. Apache2 installieren
 sudo apt install apache2 -y
-### Status prüfen  
+### 3. Status prüfen  
 sudo systemctl status apache2  
 Es sollte soetwas wie:  
 active (running)  
 erscheinen
-### Testen
+### 4. Testen
 Um zu testen ob der auch etwas anzeigt, bibt man im Browser folgendes ein:  
 http://<deine-server-ip>
 
