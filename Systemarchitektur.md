@@ -4,15 +4,21 @@
 
 # Netzwerkaufbau (zwei Laptops, lokale Verbindung, etc.)
 PC:
-- Betriebssystem: Ubuntu 22.04.5LTS 
-- Passwort:rosrunner
-- IP: 192.168.1.30
-Roboterarm
-- Version: UR5e
-- IP: 192.168.1.3
-Tablets:
-- IP: autamtische IP
-- Passwort: 
+- Betriebssystem: Ubuntu 22.04.5LTS   
+- Passwort:rosrunner  
+- IP: 192.168.1.30  
+- Python 3.12
+- Streamlead
+- Webserver
+- 
+
+Roboterarm  
+- Version: UR5e  
+- IP: 192.168.1.3  
+
+Tablets:  
+- IP: autamtische IP  
+- Passwort:   
 ## DHCP-Server Installation
 Der DHCP-Server hat die Aufgabe die Netzwerkinformationen wie IP-Adressen, Defaultgateway, etc. zu verteilen. 
 ### 1. Paket installieren
@@ -126,10 +132,8 @@ Danach sollte so etwas kommen:
 /joint_states  
 /scaled_joint_trajectory_controller/follow_joint_trajectory   
 /io_states  
-### Teste bewegung
-
-
-
+Um den erfolgreichen Test abzuschließen kann noch die Testbewegung ausführen
+ros2 run ur_robot_driver test_move
 # Datenfluss (wo werden Dateien gespeichert, übertragen, gelöscht)
 
 # Technologien (Streamlit, OpenAI API, TCP-Sockets, Python, Robot SDK)
