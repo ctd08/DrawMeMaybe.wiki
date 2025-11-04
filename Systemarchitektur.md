@@ -82,6 +82,43 @@ und nur die Konfiguration neu einlesen mit:
 sudo systemctl reload apache2  
 
 ## Mit dem Roboterarm verbinden
+### Ethernetverbingung einrichten
+- Roboter eine feste IP-Verbenb
+- PC eine feste IP-Adresse vergeben -> Settings->Network->Wired->IPv4->Manuel
+### Berbindung prüfen
+Mit dem Ping-Befehl  
+ping <IP->Adresse>
+### Ros2-Workspace vorbereiten
+mkdir -p ~/ur_ws/src  
+cd ~/ur_ws/src  
+git clone -b humble https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver.git  
+git clone -b humble https://github.com/UniversalRobots/Universal_Robots_Client_Library.git  
+cd ~/ur_ws  
+rosdep install --from-paths src --ignore-src -r -y  
+colcon build  
+source install/setup.bash  
+### Roboter konfigurieren
+1. Menü->Installation->URCaps->External Control hinzufügen  
+2. Im Inatallationstab:
+ - External Control-Knoten in das Programm ziehen
+ - P-Adresse deines PCs eintragen → z. B. 192.168.56.1
+ - Speichere das Programm, z. B. external_control.urp
+### Ros2-Treiber starten
+cd ~/ur_ws  
+source install/setup.bash  
+ros2 launch ur_robot_driver ur_control.launch.py ur_type:=ur5e robot_ip:=192.168.56.101  
+### Programm am Roboter starten
+- Auf dem Pendant dein Programm mit External Control öffnen.  
+- Play drücken → Der Roboter übergibt die Kontrolle an ROS 2.  
+### Verbindung testen
+ros2 topic list
+Danach sollte so etwas kommen:
+/joint_states  
+/scaled_joint_trajectory_controller/follow_joint_trajectory   
+/io_states  
+### Teste bewegung
+
+
 
 # Datenfluss (wo werden Dateien gespeichert, übertragen, gelöscht)
 
