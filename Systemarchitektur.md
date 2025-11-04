@@ -3,6 +3,16 @@
 # Kommunikation zwischen Komponenten (z. B. Streamlit ↔ TCP-Server ↔ Roboter)
 
 # Netzwerkaufbau (zwei Laptops, lokale Verbindung, etc.)
+PC:
+- Betriebssystem: Ubuntu 22.04.5LTS 
+- Passwort:rosrunner
+- IP: 192.168.1.30
+Roboterarm
+- Version: UR5e
+- IP: 192.168.1.3
+Tablets:
+- IP: autamtische IP
+- Passwort: 
 ## DHCP-Server Installation
 Der DHCP-Server hat die Aufgabe die Netzwerkinformationen wie IP-Adressen, Defaultgateway, etc. zu verteilen. 
 ### 1. Paket installieren
