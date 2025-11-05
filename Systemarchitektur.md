@@ -10,7 +10,7 @@ die Bibliothek
 Pythenpaket für die SVG-Pafade  
 pip install svgpathtools
 ### Node schreiben
-Das Node ist in Python geschrieben und befeindet sich in der Datei "draw_svg_line.py"  
+Das Node ist in Python geschrieben und befeindet sich in der Datei "draw_svg_lift_draw.py"  
 Dabei ist der Scale anpassbar und 0.001 entspricht mm und die z-hight ist der Abstand zur Zeichenfläche.
 ### Paketstruktur
 my_ur5e_svg/  
