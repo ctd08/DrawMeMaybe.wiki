@@ -1,6 +1,39 @@
 # Systemdiagramm (Input → Verarbeitung → KI → SVG → Roboter)
 
 # Kommunikation zwischen Komponenten (z. B. Streamlit ↔ TCP-Server ↔ Roboter)
+## Roboter
+Der Roboter bekommt die Punkte über eine Datei im SVG-Format, die im Node " " ausgelesen wird. Dadurch kann über Movit2 oder die inverse Kinematik die Bahnplanung gemacht und gestartet werden.
+### Vorrausetzungen
+Es muss einmal Movit  
+sudo apt install ros-humble-moveit  -> humble durch ros2 version ersetzen
+die Bibliothek
+Pythenpaket für die SVG-Pafade  
+pip install svgpathtools
+### Node schreiben
+Das Node ist in Python geschrieben und befeindet sich in der Datei "draw_svg_line.py"  
+Dabei ist der Scale anpassbar und 0.001 entspricht mm und die z-hight ist der Abstand zur Zeichenfläche.
+### Paketstruktur
+my_ur5e_svg/  
+├── package.xml  
+├── setup.py  
+├── resource/  
+├── my_ur5e_svg/  
+│   ├── __init__.py  
+│   ├── draw_svg_line.py  
+│   └── line.svg  
+### setup.py
+Ist in der date setup.py zu finden
+
+### Starten
+#### Bauen
+colcon build --packages-select my_ur5e_svg  
+source install/setup.bash  
+#### UR5e und Moveit starten
+ros2 launch ur_robot_driver ur5e_bringup.launch.py robot_ip:=192.168.56.101  
+ros2 launch moveit2_tutorials demo.launch.py  
+#### Node starten
+ros2 run my_ur5e_svg draw_svg_line
+
 
 # Netzwerkaufbau (zwei Laptops, lokale Verbindung, etc.)
 PC:
