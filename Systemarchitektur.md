@@ -83,7 +83,7 @@ Der ganze Webserver neu starten mit:
 sudo systemctl restart apache2  
 und nur die Konfiguration neu einlesen mit:  
 sudo systemctl reload apache2  
-
+### Rechte für den Apache2-Dienst
 Dazu sollte noch beachtet werden dass der Diest auch das Verzeichis auch lesen kann.
 Name: www-data -> eigener Benutzer für den Dienst
 Bei den Dateien sollte entweder
