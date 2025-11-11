@@ -84,6 +84,22 @@ sudo systemctl restart apache2
 und nur die Konfiguration neu einlesen mit:  
 sudo systemctl reload apache2  
 
+Dazu sollte noch beachtet werden dass der Diest auch das Verzeichis auch lesen kann.
+Name: www-data -> eigener Benutzer für den Dienst
+Bei den Dateien sollte entweder
+- der Eigentümer www-run der Dateien und der Ordner sein
+oder
+- der Gruppe www-run der Dateien und Ordner sein.
+Der Benuther oder die Gruppe sollte mindestens lesend auf das Verzeichnis zugreifen können
+
+Befehle zum Umänder der Rechte:  
+- Eigentümer der Verzeichisse ändern:  
+sudo chown -R www-data:www-data /var/www/meineseite  
+- Gruppe der Verzeichnisse auf www-run ändern:  
+sudo chgrp -R www-data:www-data /var/www/meineseite  
+- Zugriffsrechte ändern (nur lesen):  
+sudo chmod -R 755 /var/www/meineseite
+
 ## Mit dem Roboterarm verbinden
 ### Ethernetverbingung einrichten
 - Roboter eine feste IP-Verbenb
