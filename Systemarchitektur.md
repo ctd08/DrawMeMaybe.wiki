@@ -108,11 +108,17 @@ Befehle zum Umänder der Rechte:
 ### Berbindung prüfen
 Mit dem Ping-Befehl  
 ```ping <IP-Adresse>```
-### Ros2-Workspace vorbereiten
+### Ros2
+#### Ros2 installieren
+``` sudo apt install ros-humble-desktop```  
+Ros2 sourcen:  
+```source /opt/ros/humble/setup.bash```   
+#### Ros2-Workspace vorbereiten
 ```mkdir -p ~/ur_ws/src```  
 ```cd ~/ur_ws/src```  
 ```git clone -b humble https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver.git```  
 ```git clone -b humble https://github.com/UniversalRobots/Universal_Robots_Client_Library.git```  
+```sudo apt install ros-humble-ros2-control ros-humble-ros2-controllers```  
 ```cd ~/ur_ws```  
 ```rosdep install --from-paths src --ignore-src -r -y```  
 ```colcon build```  
