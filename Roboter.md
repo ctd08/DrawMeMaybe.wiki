@@ -1,6 +1,4 @@
-# Systemdiagramm (Input → Verarbeitung → KI → SVG → Roboter)
 
-# Kommunikation zwischen Komponenten (z. B. Streamlit ↔ TCP-Server ↔ Roboter)
 ## Roboter
 Der Roboter bekommt die Punkte über eine Datei im SVG-Format, die im Node " " ausgelesen wird. Dadurch kann über Movit2 oder die inverse Kinematik die Bahnplanung gemacht und gestartet werden.
 ### Vorrausetzungen
@@ -33,73 +31,6 @@ Ist in der date setup.py zu finden
 ```ros2 launch moveit2_tutorials demo.launch.py ``` 
 #### Node starten
 ```ros2 run my_ur5e_svg draw_svg_line```
-
-
-# Netzwerkaufbau (zwei Laptops, lokale Verbindung, etc.)
-PC:
-- Betriebssystem: Ubuntu 22.04.5LTS   
-- Passwort:rosrunner  
-- IP: 192.168.1.30  
-- Python 3.12
-- Streamlead
-- Webserver
-- 
-
-Roboterarm  
-- Version: UR5e  
-- IP: 192.168.1.3  
-
-Tablets:  
-- IP: autamtische IP  
-- Passwort:   
-
-## Apache-Webserver Installaion
-### 1. System aktualisieren
-```sudo apt update```  
-```sudo apt upgrade -y```  
-### 2. Apache2 installieren
-```sudo apt install apache2 -y```
-### 3. Status prüfen  
-```sudo systemctl status apache2```  
-Es sollte soetwas wie:  
-```active (running)```  
-erscheinen
-### 4. Testen
-Um zu testen ob der auch etwas anzeigt, gibt man im Browser folgendes ein:  
-```http://<deine-server-ip>```
-
-### Firewall
-```sudo ufw allow 'Apache Full'```  
-```sudo ufw reload```  
-
-Und mit folgendem Befehl kann die Einstellung der Firewall überprüft werden:  
-```sudo ufw status```  
-
-Die Webseiten (falls Nichts Anderes konfiguriert ist) liegen standardmäßig in:  
-```/var/www/html```
-
-### Restart des Webservers
-Der ganze Webserver neu starten mit:  
-```sudo systemctl restart apache2```  
-und nur die Konfiguration neu einlesen mit:  
-```sudo systemctl reload apache2```  
-
-### Rechte für den Apache2-Dienst
-Dazu sollte noch beachtet werden dass der Diest auch das Verzeichis auch lesen kann.
-Name: www-data -> eigener Benutzer für den Dienst
-Bei den Dateien sollte entweder
-- der Eigentümer www-run der Dateien und der Ordner sein
-oder
-- der Gruppe www-run der Dateien und Ordner sein.
-Der Benuther oder die Gruppe sollte mindestens lesend auf das Verzeichnis zugreifen können
-
-Befehle zum Umänder der Rechte:  
-- Eigentümer der Verzeichisse ändern:  
-```sudo chown -R www-data:www-data /var/www/meineseite```  
-- Gruppe der Verzeichnisse auf www-run ändern:  
-```sudo chgrp -R www-data:www-data /var/www/meineseite```  
-- Zugriffsrechte ändern (nur lesen):  
-```sudo chmod -R 755 /var/www/meineseite```
 
 ## Mit dem Roboterarm verbinden
 ### Ethernetverbingung einrichten
@@ -144,6 +75,3 @@ Danach sollte so etwas kommen:
 /io_states  
 Um den erfolgreichen Test abzuschließen kann noch die Testbewegung ausführen
 ros2 run ur_robot_driver test_move
-# Datenfluss (wo werden Dateien gespeichert, übertragen, gelöscht)
-
-# Technologien (Streamlit, OpenAI API, TCP-Sockets, Python, Robot SDK)
