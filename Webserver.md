@@ -38,7 +38,7 @@ Muss so aussehen:
 <IfModule mod_gnutls.c>
         Listen 443
 </IfModule>```  
-d```
+
 ### SSL-modul aktivieren
 ```a2enmod ssl```  
 ```sudo systemctl restart apache2```  
@@ -124,7 +124,11 @@ Apache2 status abfragen
 Das Ganze Management ist auch in der server-start.sh erstellt.  
 # Troubleshooting  
 Pfad konnte nicht gefunden werden:  
--> den richtigen Pfad in /etc/apache2/sites-available/drawmemaybe.conf ändern.    
+-> den richtigen Pfad in /etc/apache2/sites-available/drawmemaybe.conf ändern.
+Parameter:  
+- ```DocumentRoot ...```  
+- ```<Directory Verz ... >```   
+ändern   
 
 Zugriff-Probleme:  
 -> Rechte ändern  
