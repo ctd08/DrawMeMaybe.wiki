@@ -30,7 +30,7 @@ Um Https über den Apache2-Dienst auflösen zu können müssen folgende Schritte
 Es muss der Port in der Datai /etc/apache2/ports.conf aktiviert werden.  
 Muss so aussehen:  
 
-```Listen 80
+Listen 80
 <IfModule ssl_module>
         Listen 443
 </IfModule>
