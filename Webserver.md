@@ -127,7 +127,20 @@ Zugriff-Probleme:
 -> Rechte ändern
 oder
 -> Port 443 und Port 80 öffnen
-sudo ss -tlnp | grep 443
+Ist der Port offen?
+sudo ss -tlnp | grep 443  
+
+Status der Firewall überprüfen
+sudo ufw status
+
+Port 80 öffnen
+sudo ufw allow 80/tcp
+
+Konfiguration neu einlesen
+sudo ufw reload
+
+Firewall aktivieren
+sudo ufw enable
 
 Pfad konnte nicht gefunden werden:
 -> den richtigen Pfad in /etc/apache2/sites-available/drawmemaybe.conf ändern. 
