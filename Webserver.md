@@ -38,7 +38,7 @@ Muss so aussehen:
 <IfModule mod_gnutls.c>
         Listen 443
 </IfModule>```  
-
+d```
 ### SSL-modul aktivieren
 ```a2enmod ssl```  
 ```sudo systemctl restart apache2```  
