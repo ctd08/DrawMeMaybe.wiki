@@ -46,7 +46,7 @@ Listen 80
 Bis hier ist der Dienst in der Lage Https-Anfragen entgegen zu nehmen zu beantworten, aber nur für das Root-Verzeichnis.  
 Jetzt muss noch das Root-Verzeichnis für das Frontend konfiguriert werden.  
 
-Die Konfig sollte so ausschauen:  
+Die Konfig "/etc/apache2/sites_availabe/drawmemaybe.conf"sollte so ausschauen:  
 
 ```<VirtualHost *:443>
         # The ServerName directive sets the request scheme, hostname and port that
