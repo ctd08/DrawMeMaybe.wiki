@@ -1,30 +1,30 @@
-# Inatallation
-Inatallation von dem apache2 dienst
+# Inatallation  
+Inatallation von dem apache2 dienst  
 ```sudo apt update```  
 ```sudo apt install apache2```  
 
-Dienst beim Hochfahren starten
+Dienst beim Hochfahren starten  
 ```sudo systemctl enable apache2```  
 
-Dienst starten
+Dienst starten  
 ```sudo systemctl start apache2```  
 
-Ports in der Firewall für den Apache-Dienst öffenen
-```sudo ufw allow 'Apache Full'```
-```sudo ufw status```
+Ports in der Firewall für den Apache-Dienst öffenen  
+```sudo ufw allow 'Apache Full'```  
+```sudo ufw status```  
 
-Standardmäßig ist das Root-Verzeichnis in "/var/www/html"
+Standardmäßig ist das Root-Verzeichnis in "/var/www/html"  
 
-#Erweiterung des Webswervers
+# Erweiterung des Webswervers  
 Um den Inhalt in dem Ordner ~/drawmemaybe/DrawMeMaybe/fronten anzeigen zu können muss eine Konfigdatei in dem Verzeichnis /etc/apache2/sites-available hinterlegt werden.
 ## Https
 Um Https über den Apache2-Dienst auflösen zu können müssen folgende Schritte gemacht werden:
-### Verzeichnis für das SSL-Zertifikat anlegen
-sudo mkdir /etc/apache2/ssl
-cd /etc/apache2/ssl
+### Verzeichnis für das SSL-Zertifikat anlegen  
+```sudo mkdir /etc/apache2/ssl```  
+```cd /etc/apache2/ssl```  
 
 ### Zertifikat erstellen
-openssl req -new -x509 -keyout myserver.pem -out myserver.pem -days 365 -nodes
+```openssl req -new -x509 -keyout myserver.pem -out myserver.pem -days 365 -nodes```  
 
 ### SSL-Modul-Port von dem Apache2-Dienstat aktivieren  
 Es muss der Port in der Datai /etc/apache2/ports.conf aktiviert werden.  
@@ -43,10 +43,10 @@ Listen 80
 ```a2enmod ssl```  
 ```sudo systemctl restart apache2```  
 ### Konfig
-Bis hier ist der Dienst in der Lage Https-Anfragen entgegen zu nehmen zu beantworten, aber nur für das Root-Verzeichnis.
-Jetzt muss noch das Root-Verzeichnis für das Frontend konfiguriert werden.
+Bis hier ist der Dienst in der Lage Https-Anfragen entgegen zu nehmen zu beantworten, aber nur für das Root-Verzeichnis.  
+Jetzt muss noch das Root-Verzeichnis für das Frontend konfiguriert werden.  
 
-Die Konfig sollte so ausschauen:
+Die Konfig sollte so ausschauen:  
 ```
 <VirtualHost *:443>
         # The ServerName directive sets the request scheme, hostname and port that
