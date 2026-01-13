@@ -29,8 +29,8 @@ Um Https über den Apache2-Dienst auflösen zu können müssen folgende Schritte
 ### SSL-Modul-Port von dem Apache2-Dienstat aktivieren  
 Es muss der Port in der Datai /etc/apache2/ports.conf aktiviert werden.  
 Muss so aussehen:  
-```
-Listen 80
+
+```Listen 80
 <IfModule ssl_module>
         Listen 443
 </IfModule>
@@ -46,7 +46,7 @@ Listen 80
 Bis hier ist der Dienst in der Lage Https-Anfragen entgegen zu nehmen zu beantworten, aber nur für das Root-Verzeichnis.  
 Jetzt muss noch das Root-Verzeichnis für das Frontend konfiguriert werden.  
 
-Die Konfig "/etc/apache2/sites_availabe/drawmemaybe.conf"sollte so ausschauen:  
+Die Konfig "/etc/apache2/sites-availabe/drawmemaybe.conf"sollte so ausschauen:  
 
 ```<VirtualHost *:443>
         # The ServerName directive sets the request scheme, hostname and port that
@@ -123,6 +123,9 @@ Apache2 status abfragen
 
 Das Ganze Management ist auch in der server-start.sh erstellt.  
 # Troubleshooting  
+Pfad konnte nicht gefunden werden:  
+-> den richtigen Pfad in /etc/apache2/sites-available/drawmemaybe.conf ändern.    
+
 Zugriff-Probleme:  
 -> Rechte ändern  
 ```sudo chmod o+x /home/drawmemaybe```  
@@ -143,6 +146,3 @@ Konfiguration neu einlesen
 
 Firewall aktivieren  
 ```sudo ufw enable```  
-
-Pfad konnte nicht gefunden werden:  
--> den richtigen Pfad in /etc/apache2/sites-available/drawmemaybe.conf ändern. 
