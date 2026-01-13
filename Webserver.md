@@ -47,8 +47,8 @@ Bis hier ist der Dienst in der Lage Https-Anfragen entgegen zu nehmen zu beantwo
 Jetzt muss noch das Root-Verzeichnis für das Frontend konfiguriert werden.  
 
 Die Konfig sollte so ausschauen:  
-```
-<VirtualHost *:443>
+
+```<VirtualHost *:443>
         # The ServerName directive sets the request scheme, hostname and port that
         # the server uses to identify itself. This is used when creating
         # redirection URLs. In the context of virtual hosts, the ServerName
