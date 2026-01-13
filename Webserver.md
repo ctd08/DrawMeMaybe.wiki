@@ -126,7 +126,8 @@ Das Ganze Management ist auch in der server-start.sh erstellt.
 Zugriff-Probleme:  
 -> Rechte ändern  
 ```sudo chmod o+x /home/drawmemaybe
-   sudo chmod -R o+rx /home/drawmemaybe/drawmemaybe/DrawMeMaybe/frontend/dist```
+   sudo chmod -R o+rx /home/drawmemaybe/drawmemaybe/DrawMeMaybe/frontend/dist  
+```
 oder
 -> Port 443 und Port 80 öffnen
 Ist der Port offen?  
