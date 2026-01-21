@@ -1,4 +1,9 @@
 # Installation und Systemvorbereitungen
+## Installationsreihenfolge:
+1. Ur-Treiber
+2. Ros2
+3. Moveit2
+
 ## UR5e
 Bei diesem Projekt wurde der Robogter UR5e von UR(Universal Robots) verwendet. Um den Roboter zu bewegen werden zuerst die Treiber für den Roboter benötigt.   
 Die ganze Intallationanleitung finet man auf der offiziellen Seite von UR(Universal Robots) 
