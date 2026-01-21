@@ -13,10 +13,12 @@ Ports in der Firewall für den Apache-Dienst öffenen
 ```sudo ufw allow 'Apache Full'```  
 ```sudo ufw status```  
 
-Standardmäßig ist das Root-Verzeichnis in "/var/www/html"  
+Standardmäßig ist das Root-Verzeichnis in ```/var/www/html```   
 
 # Erweiterung des Webswervers  
-Um den Inhalt in dem Ordner ~/drawmemaybe/DrawMeMaybe/fronten anzeigen zu können muss eine Konfigdatei in dem Verzeichnis /etc/apache2/sites-available hinterlegt werden.
+Um den Inhalt in dem Ordner ~/drawmemaybe/DrawMeMaybe/fronten anzeigen zu können muss eine Konfigurationsdatei in  
+dem Verzeichnis ```/etc/apache2/sites-available/``` hinterlegt werden.  
+Um ein Bild über das Frontend aufnehmen zu können wird eine verschlüsselte Verbindung zum Server benötigt. 
 ## Https
 Um Https über den Apache2-Dienst auflösen zu können müssen folgende Schritte gemacht werden:
 ### Verzeichnis für das SSL-Zertifikat anlegen  
@@ -25,9 +27,10 @@ Um Https über den Apache2-Dienst auflösen zu können müssen folgende Schritte
 
 ### Zertifikat erstellen
 ```openssl req -new -x509 -keyout myserver.pem -out myserver.pem -days 365 -nodes```  
+Dieses Zertifikat ist ein selber signiertes Zertifikat, das der Browser erkennt und akzeptiert werden muss.  
 
 ### SSL-Modul-Port von dem Apache2-Dienstat aktivieren  
-Es muss der Port in der Datai /etc/apache2/ports.conf aktiviert werden.  
+Es muss der Port in der Datai ```/etc/apache2/ports.conf``` aktiviert werden.  
 Muss so aussehen:  
 
 ```Listen 80
@@ -37,17 +40,19 @@ Muss so aussehen:
 
 <IfModule mod_gnutls.c>
         Listen 443
-</IfModule>```  
+</IfModule>
+```  
 
 ### SSL-modul aktivieren
-```a2enmod ssl```  
+```a2enmod ssl```    
 ```sudo systemctl restart apache2```  
-### Konfig
-Bis hier ist der Dienst in der Lage Https-Anfragen entgegen zu nehmen zu beantworten, aber nur für das Root-Verzeichnis.  
+### Konfiguration
+Bis hier ist der Dienst in der Lage Https-Anfragen entgegen zu nehmen zu beantworten, aber nur für das Root-Verzeichnis  
+das in ```/var/www/html/```.    
 Jetzt muss noch das Root-Verzeichnis für das Frontend konfiguriert werden.  
 
-Die Konfig "/etc/apache2/sites-availabe/drawmemaybe.conf"sollte so ausschauen:  
-
+Die Konfig ```/etc/apache2/sites-availabe/drawmemaybe.conf``` sollte in der Standardkonfiguration so ausschauen:  
+```
 <VirtualHost *:443>
         # The ServerName directive sets the request scheme, hostname and port that
         # the server uses to identify itself. This is used when creating
@@ -87,14 +92,33 @@ Die Konfig "/etc/apache2/sites-availabe/drawmemaybe.conf"sollte so ausschauen:
         # following line enables the CGI configuration for this host only
         # after it has been globally disabled with "a2disconf".
         #Include conf-available/serve-cgi-bin.conf
-</VirtualHost>```
-
-sudo apache2ctl configtest
-ls /etc/apache2/sites-enabled/
+</VirtualHost>
+```
+Konfiguration des Webserver testen:   
+```sudo apache2ctl configtest```   
+Prüfen ob die Konfig in dem Ordner 'sites-enabled' vorhanden und aktiviert ist  
+```ls /etc/apache2/sites-enabled/```  
+Ist die Konfig noch nicht in diesem Ordner muss die Konfig noch aktiviert werden.  
+```sudo a2ensite drawmemaybe.conf```  
+Mit diesem Befehl wird ein sym. Link von der Konfig im Ordner ```/etc/apache2/sites-availabe/``` in den Ordner  
+```/etc/apache2/sites-enabled/``` eingefügt  
+### Firewall  
+Ein weiterer Schritt ist die Pors(80->TCP, 443->TCP)in der Firwall für die Anfragen aus dem lokalen Netzwerk zu öffnen.  
+#### Automatisch  
+```sudo ufw allow 'Apache Full'```  
+#### Manuell  
+```
+sudo ufw allow 80/tcp  
+sudo ufw allow 443/tcp
+```
+Firewall aktivieren  
+```sudo ufw enable```  
+Den Status den Status prüfen  
+```sudo ufw status```  
 
 ### Rechte ändern
 Jetzt ist der Zugriff auf das Verzeichnis im Home-Verzeichnis von Ubuntu hergestellt, nur Ubutu erlaubt den Zugriff die Dateien nicht. 
-Es wird daher die im Webbrowser z.B. "Zugriff verweigert" erscheinen. 
+Es wird daher die im Webbrowser z.B. "Zugriff verweigert" erscheinen. Ubuntu verbietet standardmäßig immer erstmal Alles.
 Folgende Befehle beheben dies:  
 
 ```sudo chmod o+x /home/drawmemaybe```  
@@ -121,10 +145,10 @@ Apache2 Konfig neu einlesen
 Apache2 status abfragen  
 ```sudo systemctl status apache2```  
 
-Das Ganze Management ist auch in der server-start.sh erstellt.  
+Das Ganze Management ist auch in dem Shell-Script: ```server-start.sh``` erstellt.  
 # Troubleshooting  
 Pfad konnte nicht gefunden werden:  
--> den richtigen Pfad in /etc/apache2/sites-available/drawmemaybe.conf ändern.
+-> den richtigen Pfad in ```/etc/apache2/sites-available/drawmemaybe.conf``` ändern.
 Parameter:  
 - ```DocumentRoot ...```  
 - ```<Directory Verz ... >```   
