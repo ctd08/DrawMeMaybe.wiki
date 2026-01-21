@@ -19,8 +19,8 @@ Das Ros2-Framework bzw. der 'ur-robot-driver' übernimmt die Umrechnung der Posi
 Die ganze Installationsanleitung ist auf der offiziellen Seite: [Ros2-Installation](https://docs.ros.org/en/humble/Installation.html "Installationsanleitung für Ros2") 
 Da ROS oder ROS2 nur auf bestimmten System entwickelt wurde insbesondere Ubuntu haben wir uns für Ubuntu 22.4 LTS entschieden.
 [Ros2-Installation für Ubuntu 22.4LTS](https://docs.ros.org/en/humble/Installation/Alternatives/Ubuntu-Development-Setup.html "Installationsanleitung für Ros2 auf Ubuntu 22.4 LTS")   
-Unser Workspace für die die Ausführung der Ros2 nodes befindet sich in dem Ordner ```... /DrawMeMaybe/ros2_ws/``` und 
-unsere Packages sind in dem Ordner ```... /DrawMeMabe/ros2_ws/src/```
+Unser Workspace für die die Ausführung der Ros2 nodes befindet sich in dem Ordner ```.../DrawMeMaybe/ros2_ws/``` und 
+unsere Packages sind in dem Ordner ```.../DrawMeMabe/ros2_ws/src/```
 
 Hinweis: Wir hatten es zuerst mit Python versucht und sind wegen den Kompatibiltätsproblemen mit den Python-Versionen zu dem Frontend zu C++ gewechselt.
 
