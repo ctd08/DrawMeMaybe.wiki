@@ -7,11 +7,7 @@ Dienst beim Hochfahren starten
 ```sudo systemctl enable apache2```  
 
 Dienst starten  
-```sudo systemctl start apache2```  
-
-Ports in der Firewall für den Apache-Dienst öffenen  
-```sudo ufw allow 'Apache Full'```  
-```sudo ufw status```  
+```sudo systemctl start apache2```    
 
 Standardmäßig ist das Root-Verzeichnis in ```/var/www/html```   
 
