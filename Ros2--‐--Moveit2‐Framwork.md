@@ -151,3 +151,5 @@ setup(
 Dabei:
 * müssen die Depencies in 'install_requires=[... ' eingetragen werden
 * die Node als Entry-Point in ''console_scripts': [...' eingetragen werden
+# Programmierung bzw. Ansteuerung
+Die Ansteuerung in moveit2 habe ich über das MoveGroup-Interface von C++ gemacht (siehe Code in .../ros2_ws/src/my_example_pkg_cpp/src/). 
