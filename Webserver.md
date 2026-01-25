@@ -98,6 +98,46 @@ Ist die Konfig noch nicht in diesem Ordner muss die Konfig noch aktiviert werden
 ```sudo a2ensite drawmemaybe.conf```  
 Mit diesem Befehl wird ein sym. Link von der Konfig im Ordner ```/etc/apache2/sites-availabe/``` in den Ordner  
 ```/etc/apache2/sites-enabled/``` eingefügt  
+
+Damit das Backend über HTTPS erreichbar ist, wird Apache als Reverse Proxy konfiguriert. 
+1. Module aktivieren sudo a2enmod proxy sudo a2enmod proxy_http sudo a2enmod ssl sudo systemctl restart apache2
+
+2. VirtualHost für HTTPS
+```# Frontend
+DocumentRoot /home/drawmemaybe/drawmemaybe/DrawMeMaybe/frontend/dist/
+
+SSLEngine On
+SSLCertificateFile /etc/apache2/ssl/myserver.pem
+SSLCertificateKeyFile /etc/apache2/ssl/myserver.pem
+
+<Directory /home/drawmemaybe/drawmemaybe/DrawMeMaybe/frontend/dist/>
+    Options Indexes FollowSymLinks
+    Require all granted
+    AllowOverride All
+</Directory>
+
+# Reverse Proxy für FastAPI
+ProxyPass /api http://127.0.0.1:8000
+ProxyPassReverse /api http://127.0.0.1:8000
+
+ErrorLog ${APACHE_LOG_DIR}/error.log
+CustomLog ${APACHE_LOG_DIR}/access.log combined
+```
+
+**Hinweis**:
+
+Alle Requests an /api werden automatisch an FastAPI weitergeleitet
+
+Das Frontend bleibt über / erreichbar
+
+Im Frontend muss die API-Base URL auf den Proxy zeigen:
+
+const API_BASE = import.meta.env.PROD ? "https://www.drawmemaybe.local/api" : "http://localhost:8000/";
+
+Im Produktionsmodus (PROD) → /api über HTTPS
+
+Lokal (localhost) → direkte Verbindung zu FastAPI
+
 ### Firewall  
 Ein weiterer Schritt ist die Pors(80->TCP, 443->TCP)in der Firwall für die Anfragen aus dem lokalen Netzwerk zu öffnen.  
 #### Automatisch  
